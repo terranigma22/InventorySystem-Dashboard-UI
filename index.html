@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard — InventorySystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D7377'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <div class="app-layout">
@@ -52,11 +57,17 @@
           <button class="header-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
             <span class="material-icons theme-toggle-icon">dark_mode</span>
           </button>
-          <button class="header-btn" onclick="alert('Notificaciones')" aria-label="Notificaciones">
+          <button class="header-btn notif-trigger" onclick="toggleNotifDropdown()" aria-label="Notificaciones">
             <span class="material-icons">notifications</span>
             <span class="badge-dot"></span>
           </button>
-          <a href="profile.html" class="header-avatar" style="background:#1a73e8">AA</a>
+          <a href="profile.html" class="header-avatar">AA</a>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-dropdown-header">Notificaciones</div>
+            <div class="notif-dropdown-item"><span class="material-icons" style="color:var(--warning)">warning</span><span class="notif-text">Stock bajo: Tablet 10" 128GB</span><span class="notif-time">2h</span></div>
+            <div class="notif-dropdown-item"><span class="material-icons" style="color:var(--success)">check_circle</span><span class="notif-text">Venta #V-004 completada</span><span class="notif-time">5h</span></div>
+            <div class="notif-dropdown-item"><span class="material-icons" style="color:var(--primary)">person_add</span><span class="notif-text">Nuevo usuario registrado</span><span class="notif-time">1d</span></div>
+          </div>
         </div>
       </header>
 
@@ -67,17 +78,17 @@
             <p>Resumen general del sistema</p>
           </div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost btn-sm" onclick="alert('Reporte generado')">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Reporte exportado correctamente','success')">
               <span class="material-icons">download</span> Exportar
             </button>
-            <button class="btn btn-primary btn-sm" onclick="alert('Actualizado')">
+            <button class="btn btn-primary btn-sm" onclick="showToast('Dashboard actualizado','info')">
               <span class="material-icons">refresh</span> Actualizar
             </button>
           </div>
         </div>
 
         <!-- Stats -->
-        <div class="stats-grid">
+        <div class="stats-grid stagger-children">
           <div class="stat-card">
             <div class="stat-icon primary"><span class="material-icons">inventory_2</span></div>
             <div class="stat-info">
@@ -116,7 +127,7 @@
           <!-- Chart -->
           <div class="card">
             <div class="card-header"><h3>Ventas de la Semana</h3></div>
-            <div class="chart-container" id="salesChart"></div>
+            <div class="chart-container"><canvas id="salesChartCanvas" height="200"></canvas></div>
           </div>
 
           <!-- Recent Sales -->
