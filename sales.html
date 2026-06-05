@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punto de Venta — InventorySystem</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+        InventorySystem
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="material-icons">dashboard</span> Dashboard</a>
+        <a href="sales.html" class="sidebar-link active"><span class="material-icons">point_of_sale</span> Punto de Venta</a>
+        <a href="sales-history.html" class="sidebar-link"><span class="material-icons">receipt_long</span> Historial de Ventas</a>
+        <div class="sidebar-section">Inventario</div>
+        <a href="products.html" class="sidebar-link"><span class="material-icons">inventory</span> Productos</a>
+        <a href="categories.html" class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+        <div class="sidebar-section">Administración</div>
+        <a href="users.html" class="sidebar-link"><span class="material-icons">group</span> Usuarios</a>
+        <a href="profile.html" class="sidebar-link"><span class="material-icons">person</span> Mi Perfil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" style="color:var(--danger)"><span class="material-icons">logout</span> Cerrar Sesión</a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+      <header class="header">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-left">
+          <div class="header-search">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar productos..." aria-label="Buscar">
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="header-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <span class="material-icons theme-toggle-icon">dark_mode</span>
+          </button>
+          <button class="header-btn" onclick="alert('Notificaciones')" aria-label="Notificaciones">
+            <span class="material-icons">notifications</span>
+            <span class="badge-dot"></span>
+          </button>
+          <a href="profile.html" class="header-avatar" style="background:#1a73e8">AA</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Punto de Venta</h1>
+            <p>Registra ventas de forma rápida</p>
+          </div>
+        </div>
+
+        <div class="pos-layout">
+          <!-- Products panel -->
+          <div class="pos-products">
+            <div class="pos-search">
+              <div class="search-bar" style="max-width:100%">
+                <span class="material-icons">search</span>
+                <input type="text" id="posSearch" placeholder="Buscar productos por nombre o categoría...">
+              </div>
+            </div>
+            <div class="product-grid" id="posProductGrid"></div>
+          </div>
+
+          <!-- Cart panel -->
+          <div class="pos-cart" id="posCart">
+            <div class="pos-cart-header">
+              <span><span class="material-icons" style="font-size:1.2rem;vertical-align:middle;margin-right:6px">shopping_cart</span> Carrito</span>
+              <span class="badge badge-primary" id="cartCount">0</span>
+            </div>
+            <div class="pos-cart-items" id="cartItems">
+              <div class="empty-state" style="padding:30px 10px">
+                <span class="material-icons" style="font-size:2.5rem">shopping_cart</span>
+                <h3>Carrito vacío</h3>
+                <p>Agrega productos desde el catálogo</p>
+              </div>
+            </div>
+            <div class="pos-cart-footer">
+              <div class="pos-cart-summary">
+                <div><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <div><span>IVA (16%)</span><span id="cartTax">$0.00</span></div>
+                <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+              </div>
+              <div class="pos-cart-actions">
+                <button class="btn btn-success btn-lg btn-block" onclick="checkout()">
+                  <span class="material-icons">payment</span> Cobrar
+                </button>
+                <button class="btn btn-ghost btn-block" onclick="cart=[];renderCart()">
+                  <span class="material-icons">delete_sweep</span> Vaciar carrito
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

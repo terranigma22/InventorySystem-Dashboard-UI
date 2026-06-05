@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil — InventorySystem</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+        InventorySystem
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="material-icons">dashboard</span> Dashboard</a>
+        <a href="sales.html" class="sidebar-link"><span class="material-icons">point_of_sale</span> Punto de Venta</a>
+        <a href="sales-history.html" class="sidebar-link"><span class="material-icons">receipt_long</span> Historial de Ventas</a>
+        <div class="sidebar-section">Inventario</div>
+        <a href="products.html" class="sidebar-link"><span class="material-icons">inventory</span> Productos</a>
+        <a href="categories.html" class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+        <div class="sidebar-section">Administración</div>
+        <a href="users.html" class="sidebar-link"><span class="material-icons">group</span> Usuarios</a>
+        <a href="profile.html" class="sidebar-link active"><span class="material-icons">person</span> Mi Perfil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" style="color:var(--danger)"><span class="material-icons">logout</span> Cerrar Sesión</a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+      <header class="header">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-left">
+          <div class="header-search">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar..." aria-label="Buscar">
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="header-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <span class="material-icons theme-toggle-icon">dark_mode</span>
+          </button>
+          <button class="header-btn" onclick="alert('Notificaciones')" aria-label="Notificaciones">
+            <span class="material-icons">notifications</span>
+            <span class="badge-dot"></span>
+          </button>
+          <a href="profile.html" class="header-avatar" style="background:#1a73e8">AA</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Mi Perfil</h1>
+            <p>Administra tu información personal</p>
+          </div>
+        </div>
+
+        <div class="profile-header-card">
+          <div class="avatar avatar-lg" style="background:#1a73e8;margin:0 auto 16px">AA</div>
+          <h2>Alexis Amaro</h2>
+          <p>alexis@inventario.com</p>
+          <span class="badge badge-primary" style="margin-top:8px">Administrador</span>
+        </div>
+
+        <div class="profile-content">
+          <div class="card">
+            <div class="card-header"><h3>Información Personal</h3></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Nombre completo</label>
+                <input class="form-input" value="Alexis Amaro">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input class="form-input" type="email" value="alexis@inventario.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input class="form-input" value="+52 555 123 4567">
+              </div>
+              <button class="btn btn-primary" onclick="alert('Información actualizada')">
+                <span class="material-icons">save</span> Guardar cambios
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Cambiar Contraseña</h3></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Contraseña actual</label>
+                <input class="form-input" type="password" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nueva contraseña</label>
+                <input class="form-input" type="password" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirmar nueva contraseña</label>
+                <input class="form-input" type="password" placeholder="••••••••">
+              </div>
+              <button class="btn btn-primary" onclick="alert('Contraseña actualizada')">
+                <span class="material-icons">lock</span> Actualizar contraseña
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

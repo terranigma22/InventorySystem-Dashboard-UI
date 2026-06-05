@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — InventorySystem</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+        InventorySystem
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">Principal</div>
+        <a href="index.html" class="sidebar-link active"><span class="material-icons">dashboard</span> Dashboard</a>
+        <a href="sales.html" class="sidebar-link"><span class="material-icons">point_of_sale</span> Punto de Venta</a>
+        <a href="sales-history.html" class="sidebar-link"><span class="material-icons">receipt_long</span> Historial de Ventas</a>
+
+        <div class="sidebar-section">Inventario</div>
+        <a href="products.html" class="sidebar-link"><span class="material-icons">inventory</span> Productos</a>
+        <a href="categories.html" class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+
+        <div class="sidebar-section">Administración</div>
+        <a href="users.html" class="sidebar-link"><span class="material-icons">group</span> Usuarios</a>
+        <a href="profile.html" class="sidebar-link"><span class="material-icons">person</span> Mi Perfil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" style="color:var(--danger)">
+          <span class="material-icons">logout</span> Cerrar Sesión
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+      <header class="header">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-left">
+          <div class="header-search">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar en el dashboard..." aria-label="Buscar">
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="header-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <span class="material-icons theme-toggle-icon">dark_mode</span>
+          </button>
+          <button class="header-btn" onclick="alert('Notificaciones')" aria-label="Notificaciones">
+            <span class="material-icons">notifications</span>
+            <span class="badge-dot"></span>
+          </button>
+          <a href="profile.html" class="header-avatar" style="background:#1a73e8">AA</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Resumen general del sistema</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="alert('Reporte generado')">
+              <span class="material-icons">download</span> Exportar
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="alert('Actualizado')">
+              <span class="material-icons">refresh</span> Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary"><span class="material-icons">inventory_2</span></div>
+            <div class="stat-info">
+              <h4>Total Productos</h4>
+              <div class="stat-value" id="statTotalProducts">0</div>
+              <div class="stat-change up">+12 este mes</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning"><span class="material-icons">warning</span></div>
+            <div class="stat-info">
+              <h4>Stock Bajo</h4>
+              <div class="stat-value" id="statLowStock">0</div>
+              <div class="stat-change down">Requieren atención</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success"><span class="material-icons">attach_money</span></div>
+            <div class="stat-info">
+              <h4>Valor en Inventario</h4>
+              <div class="stat-value" id="statTotalValue">$0</div>
+              <div class="stat-change up">+8% vs mes anterior</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon danger"><span class="material-icons">shopping_cart</span></div>
+            <div class="stat-info">
+              <h4>Ventas del Mes</h4>
+              <div class="stat-value" id="statTotalSales">0</div>
+              <div class="stat-change up">+23% vs mes anterior</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <!-- Chart -->
+          <div class="card">
+            <div class="card-header"><h3>Ventas de la Semana</h3></div>
+            <div class="chart-container" id="salesChart"></div>
+          </div>
+
+          <!-- Recent Sales -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Últimas Ventas</h3>
+              <a href="sales-history.html" style="font-size:0.85rem">Ver todas</a>
+            </div>
+            <div class="table-container" style="border:none">
+              <table class="table">
+                <thead>
+                  <tr><th>Venta</th><th>Cliente</th><th>Total</th><th>Estado</th></tr>
+                </thead>
+                <tbody id="dashboardSalesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

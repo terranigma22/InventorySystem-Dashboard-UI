@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Ventas — InventorySystem</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+        InventorySystem
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="material-icons">dashboard</span> Dashboard</a>
+        <a href="sales.html" class="sidebar-link"><span class="material-icons">point_of_sale</span> Punto de Venta</a>
+        <a href="sales-history.html" class="sidebar-link active"><span class="material-icons">receipt_long</span> Historial de Ventas</a>
+        <div class="sidebar-section">Inventario</div>
+        <a href="products.html" class="sidebar-link"><span class="material-icons">inventory</span> Productos</a>
+        <a href="categories.html" class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+        <div class="sidebar-section">Administración</div>
+        <a href="users.html" class="sidebar-link"><span class="material-icons">group</span> Usuarios</a>
+        <a href="profile.html" class="sidebar-link"><span class="material-icons">person</span> Mi Perfil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" style="color:var(--danger)"><span class="material-icons">logout</span> Cerrar Sesión</a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+      <header class="header">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-left">
+          <div class="header-search">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar ventas..." aria-label="Buscar">
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="header-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <span class="material-icons theme-toggle-icon">dark_mode</span>
+          </button>
+          <button class="header-btn" onclick="alert('Notificaciones')" aria-label="Notificaciones">
+            <span class="material-icons">notifications</span>
+            <span class="badge-dot"></span>
+          </button>
+          <a href="profile.html" class="header-avatar" style="background:#1a73e8">AA</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Historial de Ventas</h1>
+            <p>Todas las transacciones registradas</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="alert('Reporte exportado')">
+              <span class="material-icons">download</span> Exportar
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-bar">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar por cliente o folio...">
+          </div>
+          <select class="form-select" id="saleStatusFilter" style="width:auto;min-width:160px">
+            <option value="all">Todos los estados</option>
+            <option value="completado">Completado</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+          <select class="form-select" style="width:auto;min-width:140px">
+            <option>Últimos 7 días</option>
+            <option>Este mes</option>
+            <option>Este año</option>
+            <option selected>Todo</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="table-container" style="border:none">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Artículos</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="justify-content:center;gap:16px">
+            <button class="btn btn-sm btn-ghost" disabled><span class="material-icons">chevron_left</span> Anterior</button>
+            <span style="color:var(--text-secondary);font-size:0.85rem">Página 1 de 1</span>
+            <button class="btn btn-sm btn-ghost" disabled>Siguiente <span class="material-icons">chevron_right</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
