@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagination — Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { padding: 40px; display: flex; flex-direction: column; gap: 24px; max-width: 640px; margin: 0 auto; }
+    h2 { font-family: var(--font-heading); }
+  </style>
+  <button onclick="toggleTheme()" style="position:fixed;top:16px;right:16px;z-index:100;background:var(--surface);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:var(--text)">🌓</button>
+</head>
+<body>
+  <h2>Pagination — 3 pages, page 1 active</h2>
+  <div class="pagination">
+    <button class="pagination-btn" disabled>Anterior</button>
+    <button class="pagination-btn active">1</button>
+    <button class="pagination-btn">2</button>
+    <button class="pagination-btn">3</button>
+    <button class="pagination-btn">Siguiente</button>
+  </div>
+
+  <h2>Pagination — 5 pages, page 3 active</h2>
+  <div class="pagination">
+    <button class="pagination-btn">Anterior</button>
+    <button class="pagination-btn">1</button>
+    <button class="pagination-btn">2</button>
+    <button class="pagination-btn active">3</button>
+    <button class="pagination-btn">4</button>
+    <button class="pagination-btn">5</button>
+    <button class="pagination-btn">Siguiente</button>
+  </div>
+
+  <h2>Pagination — Disabled prev/next (first page)</h2>
+  <div class="pagination">
+    <button class="pagination-btn" disabled>Anterior</button>
+    <button class="pagination-btn active">1</button>
+    <button class="pagination-btn">2</button>
+    <button class="pagination-btn">3</button>
+    <button class="pagination-btn" disabled>Siguiente</button>
+  </div>
+
+<script>
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+}
+</script>
+</body>
+</html>

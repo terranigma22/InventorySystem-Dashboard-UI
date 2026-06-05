@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart — Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { padding: 40px; }
+    .card { max-width: 680px; }
+    h2 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 16px; }
+    .chart-container { padding: 20px 24px; }
+  </style>
+</head>
+<body>
+  <button onclick="toggleTheme()" style="position:fixed;top:20px;right:20px;z-index:100;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center">
+    <span class="material-icons">dark_mode</span>
+  </button>
+
+  <h2>Chart</h2>
+
+  <div class="card">
+    <div class="card-header"><h3>Ventas de la Semana</h3></div>
+    <div class="chart-container">
+      <canvas id="chartCanvas"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+  (function() {
+    const root = document.documentElement;
+    const style = getComputedStyle(root);
+    const primary = style.getPropertyValue('--primary').trim();
+    const primaryLight = style.getPropertyValue('--primary-light').trim();
+    const textSecondary = style.getPropertyValue('--text-secondary').trim();
+    const border = style.getPropertyValue('--border').trim();
+
+    const ctx = document.getElementById('chartCanvas').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+        datasets: [{
+          label: 'Ventas',
+          data: [12, 19, 8, 15, 22, 28, 14],
+          backgroundColor: primaryLight,
+          borderColor: primary,
+          borderWidth: 2,
+          borderRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          tooltip: {
+            backgroundColor: style.getPropertyValue('--surface').trim(),
+            titleColor: style.getPropertyValue('--text').trim(),
+            bodyColor: textSecondary,
+            borderColor: border,
+            borderWidth: 1,
+            cornerRadius: 8,
+            padding: 12,
+            boxPadding: 4,
+          },
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: border },
+            ticks: { color: textSecondary }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: textSecondary }
+          }
+        }
+      }
+    });
+  })();
+  </script>
+  <script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  }
+  </script>
+</body>
+</html>

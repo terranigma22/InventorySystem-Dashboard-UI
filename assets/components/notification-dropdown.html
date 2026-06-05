@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Dropdown — Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { padding: 40px; }
+    h2 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <button onclick="toggleTheme()" style="position:fixed;top:20px;right:20px;z-index:100;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center">
+    <span class="material-icons">dark_mode</span>
+  </button>
+
+  <h2>Notification Dropdown</h2>
+
+  <div style="position:relative;display:inline-block;">
+    <button class="header-btn" style="width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;">
+      <span class="material-icons">notifications</span>
+      <span class="badge-dot"></span>
+    </button>
+
+    <div class="notif-dropdown" style="position:absolute;top:56px;left:0;z-index:50;">
+      <div class="notif-dropdown-header">Notificaciones</div>
+      <div class="notif-dropdown-item">
+        <span class="material-icons" style="color:var(--success)">check_circle</span>
+        <span class="notif-text">Venta completada — Laptop Pro 15"</span>
+        <span class="notif-time">hace 2 min</span>
+      </div>
+      <div class="notif-dropdown-item">
+        <span class="material-icons" style="color:var(--warning)">warning</span>
+        <span class="notif-text">Stock bajo: Teclado Mecánico RGB</span>
+        <span class="notif-time">hace 15 min</span>
+      </div>
+      <div class="notif-dropdown-item">
+        <span class="material-icons" style="color:var(--danger)">error</span>
+        <span class="notif-text">Error al sincronizar inventario</span>
+        <span class="notif-time">hace 1 hora</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  }
+  </script>
+</body>
+</html>

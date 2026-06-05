@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar — Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { padding: 40px; }
+    .demo-wrap { display: flex; gap: 40px; align-items: flex-start; }
+    .sidebar { height: 550px; border: 1px solid var(--border); border-radius: var(--radius); }
+    h2 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <button onclick="toggleTheme()" style="position:fixed;top:20px;right:20px;z-index:100;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center">
+    <span class="material-icons">dark_mode</span>
+  </button>
+
+  <div class="demo-wrap">
+    <div>
+      <h2>Sidebar — Default</h2>
+      <nav class="sidebar" style="width:270px">
+        <div class="sidebar-brand">
+          <div class="brand-icon">IS</div>
+          <span>InventorySystem</span>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-section">Principal</div>
+          <a class="sidebar-link active"><span class="material-icons">dashboard</span> Dashboard</a>
+          <div class="sidebar-section">Ventas</div>
+          <a class="sidebar-link"><span class="material-icons">point_of_sale</span> POS</a>
+          <a class="sidebar-link"><span class="material-icons">receipt_long</span> Historial</a>
+          <div class="sidebar-section">Inventario</div>
+          <a class="sidebar-link"><span class="material-icons">inventory_2</span> Productos</a>
+          <a class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+        </div>
+        <div class="sidebar-link" style="border-top:1px solid var(--border);margin-top:auto;border-radius:0;padding:14px 22px;">
+          <span class="material-icons">logout</span> Cerrar sesión
+        </div>
+      </nav>
+    </div>
+
+    <div>
+      <h2>Sidebar — Active state</h2>
+      <nav class="sidebar" style="width:270px">
+        <div class="sidebar-brand">
+          <div class="brand-icon">IS</div>
+          <span>InventorySystem</span>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-section">Principal</div>
+          <a class="sidebar-link"><span class="material-icons">dashboard</span> Dashboard</a>
+          <div class="sidebar-section">Ventas</div>
+          <a class="sidebar-link active"><span class="material-icons">point_of_sale</span> POS</a>
+          <a class="sidebar-link"><span class="material-icons">receipt_long</span> Historial</a>
+          <div class="sidebar-section">Inventario</div>
+          <a class="sidebar-link"><span class="material-icons">inventory_2</span> Productos</a>
+          <a class="sidebar-link"><span class="material-icons">category</span> Categorías</a>
+        </div>
+        <div class="sidebar-link" style="border-top:1px solid var(--border);margin-top:auto;border-radius:0;padding:14px 22px;">
+          <span class="material-icons">logout</span> Cerrar sesión
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  }
+  </script>
+</body>
+</html>

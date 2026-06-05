@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Layout — Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { padding: 40px; font-family: var(--font-body); }
+    h2.section-title { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 24px; }
+    .pos-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+    .product-card { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <button onclick="toggleTheme()" style="position:fixed;top:20px;right:20px;z-index:100;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center">
+    <span class="material-icons">dark_mode</span>
+  </button>
+
+  <h2 class="section-title">POS Layout</h2>
+
+  <div class="pos-grid">
+    <div class="card">
+      <div class="card-header"><h3>Productos</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="product-card" style="max-width:100%;">
+          <div class="product-card-image" style="background:linear-gradient(135deg,#0D7377,#D4A843)">
+            <span class="material-icons">laptop</span>
+            <span class="badge badge-success">Disponible</span>
+          </div>
+          <div class="product-card-body">
+            <h4>Laptop Pro 15"</h4>
+            <div class="product-category">Electrónica</div>
+            <div class="product-price">$1,299.00</div>
+            <div class="product-stock">Stock: 24 unidades</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="btn btn-primary btn-sm">Agregar</button>
+          </div>
+        </div>
+        <div class="product-card" style="max-width:100%;">
+          <div class="product-card-image" style="background:linear-gradient(135deg,#D97706,#DC2626)">
+            <span class="material-icons">keyboard</span>
+            <span class="badge badge-warning">Stock bajo</span>
+          </div>
+          <div class="product-card-body">
+            <h4>Teclado Mecánico RGB</h4>
+            <div class="product-category">Accesorios</div>
+            <div class="product-price">$89.99</div>
+            <div class="product-stock">Stock: 3 unidades</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="btn btn-primary btn-sm">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pos-cart">
+      <div class="pos-cart-header">
+        <span>Carrito</span>
+        <span class="badge badge-primary">2</span>
+      </div>
+      <div class="pos-cart-items">
+        <div class="pos-cart-item">
+          <span class="material-icons">laptop</span>
+          <div class="pos-cart-item-info">
+            <h5>Laptop Pro 15"</h5>
+            <div class="item-price">$1,299.00</div>
+          </div>
+          <div class="pos-cart-item-qty">
+            <button>−</button>
+            <span>1</span>
+            <button>+</button>
+          </div>
+          <div class="item-total">$1,299.00</div>
+          <button style="background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;"><span class="material-icons" style="font-size:1.1rem;">delete</span></button>
+        </div>
+        <div class="pos-cart-item">
+          <span class="material-icons">keyboard</span>
+          <div class="pos-cart-item-info">
+            <h5>Teclado Mecánico RGB</h5>
+            <div class="item-price">$89.99</div>
+          </div>
+          <div class="pos-cart-item-qty">
+            <button>−</button>
+            <span>2</span>
+            <button>+</button>
+          </div>
+          <div class="item-total">$179.98</div>
+          <button style="background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;"><span class="material-icons" style="font-size:1.1rem;">delete</span></button>
+        </div>
+      </div>
+      <div class="pos-cart-footer">
+        <div class="pos-cart-summary">
+          <div><span>Subtotal</span><span>$1,478.98</span></div>
+          <div><span>IVA (16%)</span><span>$236.64</span></div>
+          <div class="cart-total"><span>Total</span><span>$1,715.62</span></div>
+        </div>
+        <br>
+        <button class="btn btn-primary btn-block">Cobrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  }
+  </script>
+</body>
+</html>
