@@ -1,0 +1,92 @@
+@page "/"
+@inject MockDataService DataService
+@inject ToastService ToastService
+@inject IJSRuntime JS
+
+<PageTitle>Dashboard — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Resumen general del sistema</p>
+    </div>
+    <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" @onclick="ExportReport">
+            <span class="material-icons">download</span> Exportar
+        </button>
+        <button class="btn btn-primary btn-sm" @onclick="RefreshDashboard">
+            <span class="material-icons">refresh</span> Actualizar
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid stagger-children">
+    <BlazorStatCard Icon="inventory_2" Label="Total Productos" Value="@_totalProducts" Change="+12 este mes" Variant="primary" />
+    <BlazorStatCard Icon="warning" Label="Stock Bajo" Value="@_lowStock" Change="Requieren atención" ChangeUp="false" Variant="warning" />
+    <BlazorStatCard Icon="attach_money" Label="Valor en Inventario" Value="@_totalValue" Change="+8% vs mes anterior" Variant="success" />
+    <BlazorStatCard Icon="shopping_cart" Label="Ventas del Mes" Value="@_monthSales" Change="+23% vs mes anterior" Variant="danger" />
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card">
+        <div class="card-header"><h3>Ventas de la Semana</h3></div>
+        <div class="chart-container"><canvas id="salesChartCanvas" height="200"></canvas></div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h3>Últimas Ventas</h3><a href="/sales-history" style="font-size:0.85rem">Ver todas</a></div>
+        <div class="table-container" style="border:none">
+            <table class="table">
+                <thead><tr><th>Venta</th><th>Cliente</th><th>Total</th><th>Estado</th></tr></thead>
+                <tbody>
+                    @foreach (var sale in _recentSales)
+                    {
+                        <tr>
+                            <td>@sale.Id</td>
+                            <td>@sale.Customer</td>
+                            <td>@sale.Total.ToString("C2")</td>
+                            <td><span class="badge @GetStatusClass(sale.Status)">@sale.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Sale> _recentSales = new();
+    private string _totalProducts = "0";
+    private string _lowStock = "0";
+    private string _totalValue = "$0";
+    private string _monthSales = "0";
+
+    protected override void OnInitialized()
+    {
+        _recentSales = DataService.Sales.Take(5).ToList();
+        _totalProducts = DataService.Products.Count.ToString();
+        _lowStock = DataService.Products.Count(p => p.Stock <= p.MinStock).ToString();
+        _totalValue = DataService.Products.Sum(p => p.Price * p.Stock).ToString("C0");
+        _monthSales = DataService.Sales.Count.ToString();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var isDark = false;
+            try { isDark = await JS.InvokeAsync<bool>("eval", "document.documentElement?.getAttribute('data-theme') === 'dark'"); } catch { }
+            await JS.InvokeVoidAsync("initDashboardChart", "salesChartCanvas", isDark);
+        }
+    }
+
+    private void ExportReport() => ToastService.Show("Reporte exportado correctamente", "success");
+    private void RefreshDashboard() => ToastService.Show("Dashboard actualizado", "info");
+
+    private string GetStatusClass(string status) => status switch
+    {
+        "completado" => "badge-success",
+        "pendiente" => "badge-warning",
+        "cancelado" => "badge-danger",
+        _ => "badge-primary"
+    };
+}

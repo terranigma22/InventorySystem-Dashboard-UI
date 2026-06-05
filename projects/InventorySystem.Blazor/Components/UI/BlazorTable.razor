@@ -1,0 +1,36 @@
+@typeparam TItem
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                @foreach (var col in _columns)
+                {
+                    <th>@col.Header</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Items)
+            {
+                <tr>
+                    @foreach (var col in _columns)
+                    {
+                        <td>@col.Render(item)</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter] public List<TItem> Items { get; set; } = new();
+    [Parameter] public RenderFragment? Columns { get; set; }
+
+    private List<Column<TItem>> _columns = new();
+
+    protected override void OnParametersSet()
+    {
+        _columns = new();
+    }
+}

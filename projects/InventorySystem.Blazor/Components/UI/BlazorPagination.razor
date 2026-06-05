@@ -1,0 +1,32 @@
+@if (TotalPages > 0)
+{
+    <div class="pagination">
+        <button class="pagination-btn" disabled="@(CurrentPage <= 1)" @onclick="() => GoToPage(CurrentPage - 1)">
+            <span class="material-icons" style="font-size:1rem">chevron_left</span>
+        </button>
+        @for (int i = 1; i <= TotalPages; i++)
+        {
+            <button class="pagination-btn @(i == CurrentPage ? "active" : "")" @onclick="() => GoToPage(i)">@i</button>
+        }
+        <button class="pagination-btn" disabled="@(CurrentPage >= TotalPages)" @onclick="() => GoToPage(CurrentPage + 1)">
+            <span class="material-icons" style="font-size:1rem">chevron_right</span>
+        </button>
+        <span class="pagination-info">@TotalItems registros</span>
+    </div>
+}
+
+@code {
+    [Parameter] public int TotalItems { get; set; }
+    [Parameter] public int PageSize { get; set; } = 8;
+    [Parameter] public int CurrentPage { get; set; } = 1;
+    [Parameter] public EventCallback<int> PageChanged { get; set; }
+
+    private int TotalPages => (int)Math.Ceiling((double)TotalItems / PageSize);
+
+    private async Task GoToPage(int page)
+    {
+        if (page < 1 || page > TotalPages || page == CurrentPage) return;
+        CurrentPage = page;
+        await PageChanged.InvokeAsync(page);
+    }
+}

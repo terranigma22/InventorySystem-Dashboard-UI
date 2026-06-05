@@ -1,0 +1,79 @@
+@page "/register"
+@inject NavigationManager Navigation
+@inject ToastService ToastService
+
+<PageTitle>Crear Cuenta — InventorySystem</PageTitle>
+
+<div class="auth-gradient-mesh" style="position:fixed;inset:0;pointer-events:none;z-index:0">
+    <div style="position:absolute;top:-30%;right:-20%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,var(--primary-light) 0%,transparent 60%);animation:meshFloat 12s ease-in-out infinite alternate;"></div>
+    <div style="position:absolute;bottom:-30%;left:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--accent-light) 0%,transparent 60%);animation:meshFloat 10s ease-in-out infinite alternate-reverse;"></div>
+</div>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);position:relative;overflow:hidden">
+    <div class="auth-container" style="max-width:500px">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+                InventorySystem
+            </div>
+            <p class="auth-subtitle">Crea tu cuenta para empezar</p>
+
+            <form @onsubmit="HandleRegister">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regName">Nombre completo</label>
+                        <input class="form-input" type="text" id="regName" placeholder="Tu nombre" required @bind="_name" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regEmail">Correo electrónico</label>
+                        <input class="form-input" type="email" id="regEmail" placeholder="tu@correo.com" required @bind="_email" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regPassword">Contraseña</label>
+                        <input class="form-input" type="password" id="regPassword" placeholder="••••••••" required @bind="_password" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regConfirm">Confirmar contraseña</label>
+                        <input class="form-input" type="password" id="regConfirm" placeholder="••••••••" required @bind="_confirm" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-check">
+                        <input type="checkbox" @bind="_acceptTerms" required /> Acepto los <a href="#">términos y condiciones</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <span class="material-icons">person_add</span> Crear Cuenta
+                </button>
+            </form>
+
+            <div class="auth-divider">o</div>
+
+            <button class="btn btn-ghost btn-block" @onclick="GoToLogin">
+                <span class="material-icons">login</span> ¿Ya tienes cuenta? Inicia sesión
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _name = "";
+    private string _email = "";
+    private string _password = "";
+    private string _confirm = "";
+    private bool _acceptTerms;
+
+    private void GoToLogin() => Navigation.NavigateTo("/login");
+
+    private void HandleRegister()
+    {
+        if (_password != _confirm)
+        {
+            ToastService.Show("Las contraseñas no coinciden", "error");
+            return;
+        }
+        Navigation.NavigateTo("/login");
+    }
+}

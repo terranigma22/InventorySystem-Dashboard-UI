@@ -1,0 +1,61 @@
+<header class="header">
+    <button class="@GetHamburgerClass()" @onclick="OnToggleSidebar" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="header-left">
+        <div class="header-search">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Buscar..." @oninput="HandleSearch" />
+        </div>
+    </div>
+    <div class="header-right">
+        <button class="header-btn" @onclick="ToggleTheme" aria-label="Cambiar tema">
+            <span class="material-icons theme-toggle-icon">@(_isDark ? "light_mode" : "dark_mode")</span>
+        </button>
+        <div style="position:relative;display:inline-block">
+            <button class="header-btn" @onclick="ToggleNotif" aria-label="Notificaciones">
+                <span class="material-icons">notifications</span>
+                <span class="badge-dot"></span>
+            </button>
+            @if (_showNotif)
+            {
+                <div style="position:absolute;top:100%;right:0;z-index:200;margin-top:8px">
+                    <NotificationDropdown />
+                </div>
+            }
+        </div>
+        <a href="/profile" class="header-avatar">AA</a>
+    </div>
+</header>
+
+@code {
+    [Parameter] public EventCallback OnToggleSidebar { get; set; }
+    [Parameter] public EventCallback<string> OnSearch { get; set; }
+    [Parameter] public bool IsSidebarOpen { get; set; }
+
+    private bool _isDark = false;
+    private bool _showNotif = false;
+
+    [Inject] private ThemeService ThemeService { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        _isDark = ThemeService.CurrentTheme == "dark";
+        ThemeService.ThemeChanged += (theme) => { _isDark = theme == "dark"; InvokeAsync(StateHasChanged); };
+    }
+
+    private string GetHamburgerClass() => IsSidebarOpen ? "hamburger open" : "hamburger";
+
+    private async Task HandleSearch(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString() ?? "";
+        await OnSearch.InvokeAsync(value);
+    }
+
+    private async Task ToggleTheme()
+    {
+        await ThemeService.ToggleAsync();
+    }
+
+    private void ToggleNotif() => _showNotif = !_showNotif;
+}

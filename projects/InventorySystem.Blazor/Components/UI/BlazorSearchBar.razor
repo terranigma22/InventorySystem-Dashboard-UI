@@ -1,0 +1,17 @@
+<div class="search-bar" style="max-width:@MaxWidth">
+    <span class="material-icons">search</span>
+    <input type="text" placeholder="@Placeholder" @bind="Query" @bind:after="OnSearchAsync" />
+</div>
+
+@code {
+    [Parameter] public string Placeholder { get; set; } = "Buscar...";
+    [Parameter] public string MaxWidth { get; set; } = "340px";
+    [Parameter] public EventCallback<string> OnSearch { get; set; }
+
+    private string Query { get; set; } = "";
+
+    private async Task OnSearchAsync()
+    {
+        await OnSearch.InvokeAsync(Query);
+    }
+}

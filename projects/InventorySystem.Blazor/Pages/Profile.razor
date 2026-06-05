@@ -1,0 +1,99 @@
+@page "/profile"
+@inject ToastService ToastService
+
+<PageTitle>Mi Perfil — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Mi Perfil</h1>
+        <p>Administra tu información personal</p>
+    </div>
+</div>
+
+<div class="profile-header-card">
+    <div class="avatar avatar-lg" style="background:linear-gradient(135deg,var(--primary),var(--accent));margin:0 auto 16px">AA</div>
+    <h2>Alexis Amaro</h2>
+    <p>alexis@inventario.com</p>
+    <span class="badge badge-primary" style="margin-top:8px">Administrador</span>
+</div>
+
+<div class="profile-content">
+    <div class="card">
+        <div class="card-header"><h3>Información Personal</h3></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">Nombre completo</label>
+                <input class="form-input" @bind="_name" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input class="form-input" type="email" @bind="_email" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input class="form-input" @bind="_phone" />
+            </div>
+            <button class="btn btn-primary" @onclick="SavePersonalInfo">
+                <span class="material-icons">save</span> Guardar cambios
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>Cambiar Contraseña</h3></div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">Contraseña actual</label>
+                <input class="form-input" type="password" placeholder="••••••••" @bind="_currentPassword" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nueva contraseña</label>
+                <input class="form-input" type="password" placeholder="••••••••" @bind="_newPassword" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Confirmar nueva contraseña</label>
+                <input class="form-input" type="password" placeholder="••••••••" @bind="_confirmPassword" />
+            </div>
+            <button class="btn btn-primary" @onclick="UpdatePassword">
+                <span class="material-icons">lock</span> Actualizar contraseña
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _name = "Alexis Amaro";
+    private string _email = "alexis@inventario.com";
+    private string _phone = "+52 555 123 4567";
+    private string _currentPassword = "";
+    private string _newPassword = "";
+    private string _confirmPassword = "";
+
+    private void SavePersonalInfo()
+    {
+        ToastService.Show("Información actualizada correctamente", "success");
+    }
+
+    private void UpdatePassword()
+    {
+        if (string.IsNullOrEmpty(_currentPassword))
+        {
+            ToastService.Show("Ingresa tu contraseña actual", "warning");
+            return;
+        }
+        if (_newPassword != _confirmPassword)
+        {
+            ToastService.Show("Las contraseñas nuevas no coinciden", "error");
+            return;
+        }
+        if (string.IsNullOrEmpty(_newPassword))
+        {
+            ToastService.Show("Ingresa una nueva contraseña", "warning");
+            return;
+        }
+        ToastService.Show("Contraseña actualizada correctamente", "success");
+        _currentPassword = "";
+        _newPassword = "";
+        _confirmPassword = "";
+    }
+}

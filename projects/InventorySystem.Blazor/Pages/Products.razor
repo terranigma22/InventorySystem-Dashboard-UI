@@ -1,0 +1,186 @@
+@page "/products"
+@inject MockDataService DataService
+@inject ToastService ToastService
+
+<PageTitle>Productos — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Productos</h1>
+        <p>Gestiona tu catálogo de productos</p>
+    </div>
+    <button class="btn btn-primary" @onclick="OpenNewProduct">
+        <span class="material-icons">add</span> Nuevo Producto
+    </button>
+</div>
+
+<div class="toolbar">
+    <BlazorSearchBar Placeholder="Buscar por nombre o SKU..." OnSearch="HandleSearch" />
+    <select class="form-select" style="width:auto;min-width:160px" @bind="_selectedCategory" @bind:after="ApplyFilters">
+        <option value="all">Todas las categorías</option>
+        @foreach (var cat in _categories)
+        {
+            <option value="@cat">@cat</option>
+        }
+    </select>
+</div>
+
+<div class="product-grid">
+    @foreach (var product in _filteredProducts)
+    {
+        <ProductCard Product="product" OnEdit="() => OpenEditProduct(product)" OnSell="() => HandleSell(product)" />
+    }
+</div>
+
+@if (!_filteredProducts.Any())
+{
+    <div class="empty-state">
+        <span class="material-icons" style="font-size:2.5rem;color:var(--text-muted);margin-bottom:12px;display:block">inventory</span>
+        <h3>Sin resultados</h3>
+        <p>No se encontraron productos con los filtros actuales</p>
+    </div>
+}
+
+<BlazorModal Title="@_modalTitle" Visible="_showModal" OnClose="CloseModal">
+    <Body>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Nombre del producto</label>
+                <input class="form-input" placeholder="Ej. Laptop Pro 15" @bind="_formName" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">SKU</label>
+                <input class="form-input" placeholder="Ej. LAP-001" @bind="_formSku" />
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Categoría</label>
+                <select class="form-select" @bind="_formCategory">
+                    @foreach (var cat in _categories)
+                    {
+                        <option value="@cat">@cat</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Precio ($)</label>
+                <input class="form-input" type="number" step="0.01" placeholder="0.00" @bind="_formPrice" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input class="form-input" type="number" placeholder="0" @bind="_formStock" />
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-ghost" @onclick="CloseModal">Cancelar</button>
+        <button class="btn btn-primary" @onclick="SaveProduct">Guardar</button>
+    </Footer>
+</BlazorModal>
+
+@code {
+    private List<Product> _filteredProducts = new();
+    private List<string> _categories = new();
+    private string _selectedCategory = "all";
+    private string _searchQuery = "";
+    private bool _showModal;
+    private Product? _editingProduct;
+
+    private string _formName = "";
+    private string _formSku = "";
+    private string _formCategory = "";
+    private decimal _formPrice;
+    private int _formStock;
+
+    private string _modalTitle => _editingProduct is null ? "Nuevo Producto" : "Editar Producto";
+
+    protected override void OnInitialized()
+    {
+        _categories = DataService.Products.Select(p => p.Category).Distinct().ToList();
+        ApplyFilters();
+    }
+
+    private void HandleSearch(string query)
+    {
+        _searchQuery = query;
+        ApplyFilters();
+    }
+
+    private void ApplyFilters()
+    {
+        var query = DataService.Products.AsEnumerable();
+        if (!string.IsNullOrWhiteSpace(_searchQuery))
+        {
+            var q = _searchQuery.ToLower();
+            query = query.Where(p => p.Name.ToLower().Contains(q) || p.SKU.ToLower().Contains(q));
+        }
+        if (_selectedCategory != "all")
+        {
+            query = query.Where(p => p.Category == _selectedCategory);
+        }
+        _filteredProducts = query.ToList();
+    }
+
+    private void HandleSell(Product product)
+    {
+        ToastService.Show($"Producto \"{product.Name}\" agregado al carrito desde productos", "info");
+    }
+
+    private void OpenNewProduct()
+    {
+        _editingProduct = null;
+        _formName = "";
+        _formSku = "";
+        _formCategory = _categories.FirstOrDefault() ?? "";
+        _formPrice = 0;
+        _formStock = 0;
+        _showModal = true;
+    }
+
+    private void OpenEditProduct(Product product)
+    {
+        _editingProduct = product;
+        _formName = product.Name;
+        _formSku = product.SKU;
+        _formCategory = product.Category;
+        _formPrice = product.Price;
+        _formStock = product.Stock;
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private void SaveProduct()
+    {
+        if (_editingProduct is null)
+        {
+            DataService.Products.Add(new Product
+            {
+                Id = DataService.Products.Max(p => p.Id) + 1,
+                Name = _formName,
+                SKU = _formSku,
+                Category = _formCategory,
+                Price = _formPrice,
+                Stock = _formStock,
+                MinStock = 3,
+                Image = "inventory_2"
+            });
+            ToastService.Show("Producto creado correctamente", "success");
+        }
+        else
+        {
+            _editingProduct.Name = _formName;
+            _editingProduct.SKU = _formSku;
+            _editingProduct.Category = _formCategory;
+            _editingProduct.Price = _formPrice;
+            _editingProduct.Stock = _formStock;
+            ToastService.Show("Producto actualizado correctamente", "success");
+        }
+        ApplyFilters();
+        _showModal = false;
+    }
+}

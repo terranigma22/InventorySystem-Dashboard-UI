@@ -1,0 +1,103 @@
+@page "/categories"
+@inject MockDataService DataService
+@inject ToastService ToastService
+
+<PageTitle>Categorías — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Categorías</h1>
+        <p>Organiza tus productos por categorías</p>
+    </div>
+    <button class="btn btn-primary" @onclick="OpenNewCategory">
+        <span class="material-icons">add</span> Nueva Categoría
+    </button>
+</div>
+
+<div class="category-grid">
+    @foreach (var cat in _categories)
+    {
+        <div class="category-card" @onclick="() => ShowCategoryInfo(cat.Name)">
+            <div class="category-icon" style="background:color-mix(in srgb, @cat.Color 15%, transparent);color:@cat.Color">
+                <span class="material-icons">@cat.Icon</span>
+            </div>
+            <h4>@cat.Name</h4>
+            <div class="category-count">@cat.Count @(cat.Count == 1 ? "producto" : "productos")</div>
+        </div>
+    }
+</div>
+
+<BlazorModal Title="Nueva Categoría" Visible="_showModal" OnClose="CloseModal">
+    <Body>
+        <div class="form-group">
+            <label class="form-label">Nombre de la categoría</label>
+            <input class="form-input" placeholder="Ej. Electrónica" @bind="_formName" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Icono</label>
+            <select class="form-select" @bind="_formIcon">
+                <option value="laptop">Electrónica</option>
+                <option value="mouse">Accesorios</option>
+                <option value="headphones">Audio</option>
+                <option value="business">Oficina</option>
+            </select>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-ghost" @onclick="CloseModal">Cancelar</button>
+        <button class="btn btn-primary" @onclick="SaveCategory">Guardar</button>
+    </Footer>
+</BlazorModal>
+
+@code {
+    private List<Category> _categories = new();
+    private bool _showModal;
+    private string _formName = "";
+    private string _formIcon = "laptop";
+
+    private readonly Dictionary<string, string> _iconColors = new()
+    {
+        ["laptop"] = "#0D7377",
+        ["mouse"] = "#059669",
+        ["headphones"] = "#D97706",
+        ["business"] = "#6366F1"
+    };
+
+    private void ShowCategoryInfo(string name)
+    {
+        ToastService.Show($"Categoría: {name}", "info");
+    }
+
+    protected override void OnInitialized()
+    {
+        _categories = DataService.Categories.ToList();
+    }
+
+    private void OpenNewCategory()
+    {
+        _formName = "";
+        _formIcon = "laptop";
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private void SaveCategory()
+    {
+        if (string.IsNullOrWhiteSpace(_formName)) return;
+        DataService.Categories.Add(new Category
+        {
+            Id = DataService.Categories.Max(c => c.Id) + 1,
+            Name = _formName,
+            Count = 0,
+            Icon = _formIcon,
+            Color = _iconColors.GetValueOrDefault(_formIcon, "#0D7377")
+        });
+        _categories = DataService.Categories.ToList();
+        _showModal = false;
+        ToastService.Show("Categoría creada correctamente", "success");
+    }
+}

@@ -1,0 +1,21 @@
+<div class="card @Class">
+    @if (Header is not null)
+    {
+        <div class="card-header"><h3>@Header</h3></div>
+    }
+    @if (Body is not null)
+    {
+        <div class="card-body">@Body</div>
+    }
+    @if (Footer is not null)
+    {
+        <div class="card-footer">@Footer</div>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? Header { get; set; }
+    [Parameter] public RenderFragment? Body { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+}

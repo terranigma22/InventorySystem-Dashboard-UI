@@ -1,0 +1,11 @@
+<div class="category-card">
+    <div class="category-icon" style="background:linear-gradient(135deg,@(Category.Color)22,@(Category.Color)11);color:@Category.Color">
+        <span class="material-icons">@Category.Icon</span>
+    </div>
+    <h4>@Category.Name</h4>
+    <div class="category-count">@Category.Count productos</div>
+</div>
+
+@code {
+    [Parameter] public Models.Category Category { get; set; } = new();
+}

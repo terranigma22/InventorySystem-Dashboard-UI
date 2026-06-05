@@ -1,0 +1,17 @@
+<div class="alert alert-@Type">
+    <span class="material-icons">@GetIcon()</span>
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Type { get; set; } = "info";
+
+    private string GetIcon() => Type switch
+    {
+        "success" => "check_circle",
+        "warning" => "warning",
+        "danger" => "error",
+        _ => "info"
+    };
+}

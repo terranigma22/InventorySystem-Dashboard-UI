@@ -1,0 +1,27 @@
+<div class="modal-backdrop @(Visible ? "open" : "")" @onclick:stop propagation="true">
+    <div class="modal @SizeClass">
+        <div class="modal-header">
+            <h2>@Title</h2>
+            <button class="modal-close" @onclick="OnClose"><span class="material-icons">close</span></button>
+        </div>
+        @if (Body is not null)
+        {
+            <div class="modal-body">@Body</div>
+        }
+        @if (Footer is not null)
+        {
+            <div class="modal-footer">@Footer</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public RenderFragment? Body { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+    [Parameter] public bool Large { get; set; }
+
+    private string SizeClass => Large ? "modal-lg" : "";
+}

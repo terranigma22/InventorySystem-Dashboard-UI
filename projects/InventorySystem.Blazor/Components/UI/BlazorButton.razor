@@ -1,0 +1,39 @@
+@* Usage: <BlazorButton Variant="ButtonVariant.Primary" Icon="add" OnClick="SomeMethod">Texto</BlazorButton> *@
+<button type="@Type" class="@GetButtonClasses()" @onclick="OnClick" disabled="@Disabled">
+    @if (!string.IsNullOrEmpty(Icon))
+    {
+        <span class="material-icons">@Icon</span>
+    }
+    @ChildContent
+</button>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Icon { get; set; } = "";
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Md;
+    [Parameter] public bool Block { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public EventCallback OnClick { get; set; }
+
+    private string GetButtonClasses()
+    {
+        var variant = Variant switch
+        {
+            ButtonVariant.Success => "btn-success",
+            ButtonVariant.Warning => "btn-warning",
+            ButtonVariant.Danger => "btn-danger",
+            ButtonVariant.Ghost => "btn-ghost",
+            _ => "btn-primary"
+        };
+        var size = Size switch
+        {
+            ButtonSize.Sm => "btn-sm",
+            ButtonSize.Lg => "btn-lg",
+            _ => ""
+        };
+        var block = Block ? "btn-block" : "";
+        return $"btn {variant} {size} {block}".Trim();
+    }
+}

@@ -1,0 +1,30 @@
+<div class="stat-card">
+    <div class="stat-icon @VariantClass">
+        <span class="material-icons">@Icon</span>
+    </div>
+    <div class="stat-info">
+        <h4>@Label</h4>
+        <div class="stat-value">@Value</div>
+        @if (!string.IsNullOrEmpty(Change))
+        {
+            <div class="stat-change @(ChangeUp ? "up" : "down")">@Change</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Icon { get; set; } = "info";
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Value { get; set; } = "0";
+    [Parameter] public string? Change { get; set; }
+    [Parameter] public bool ChangeUp { get; set; } = true;
+    [Parameter] public string Variant { get; set; } = "primary";
+
+    private string VariantClass => Variant switch
+    {
+        "success" => "success",
+        "warning" => "warning",
+        "danger" => "danger",
+        _ => "primary"
+    };
+}

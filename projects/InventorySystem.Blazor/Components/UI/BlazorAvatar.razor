@@ -1,0 +1,16 @@
+<div class="avatar @SizeClass" style="background:@Background">
+    @Initials
+</div>
+
+@code {
+    [Parameter] public string Initials { get; set; } = "??";
+    [Parameter] public string Background { get; set; } = "#0D7377";
+    [Parameter] public string Size { get; set; } = "md";
+
+    private string SizeClass => Size switch
+    {
+        "sm" => "avatar-sm",
+        "lg" => "avatar-lg",
+        _ => ""
+    };
+}

@@ -1,0 +1,15 @@
+<div class="profile-card">
+    <div class="avatar avatar-lg" style="background:linear-gradient(135deg,var(--primary),var(--accent));margin:0 auto 16px">@Initials</div>
+    <h2>@Name</h2>
+    <p>@Email</p>
+    <span class="badge badge-@(Role == "admin" ? "primary" : "success")" style="margin-top:8px;display:inline-block">
+        @(Role == "admin" ? "Administrador" : "Vendedor")
+    </span>
+</div>
+
+@code {
+    [Parameter] public string Initials { get; set; } = "??";
+    [Parameter] public string Name { get; set; } = "";
+    [Parameter] public string Email { get; set; } = "";
+    [Parameter] public string Role { get; set; } = "vendedor";
+}

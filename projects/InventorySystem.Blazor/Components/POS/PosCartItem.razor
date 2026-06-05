@@ -1,0 +1,24 @@
+@* Components/POS/PosCartItem.razor *@
+<div class="pos-cart-item">
+    <span class="material-icons">@Item.Image</span>
+    <div class="pos-cart-item-info">
+        <h5>@Item.Name</h5>
+        <div class="item-price">@Item.Price.ToString("C2")</div>
+    </div>
+    <div class="pos-cart-item-qty">
+        <button @onclick="() => OnDecrease.InvokeAsync(Item.Id)">−</button>
+        <span>@Item.Qty</span>
+        <button @onclick="() => OnIncrease.InvokeAsync(Item.Id)">+</button>
+    </div>
+    <div class="item-total">@Item.Total.ToString("C2")</div>
+    <button class="btn btn-sm btn-ghost btn-icon" @onclick="() => OnRemove.InvokeAsync(Item.Id)" style="color:var(--danger)" data-tooltip="Eliminar">
+        <span class="material-icons">delete</span>
+    </button>
+</div>
+
+@code {
+    [Parameter] public CartItem Item { get; set; } = new();
+    [Parameter] public EventCallback<int> OnIncrease { get; set; }
+    [Parameter] public EventCallback<int> OnDecrease { get; set; }
+    [Parameter] public EventCallback<int> OnRemove { get; set; }
+}

@@ -1,0 +1,213 @@
+@page "/users"
+@inject MockDataService DataService
+@inject ToastService ToastService
+
+<PageTitle>Usuarios — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Usuarios</h1>
+        <p>Administra los usuarios del sistema</p>
+    </div>
+    <button class="btn btn-primary" @onclick="OpenNewUser">
+        <span class="material-icons">add</span> Nuevo Usuario
+    </button>
+</div>
+
+<div class="stats-grid" style="margin-bottom:20px">
+    <div class="stat-card">
+        <div class="stat-icon primary"><span class="material-icons">group</span></div>
+        <div class="stat-info">
+            <h4>Total Usuarios</h4>
+            <div class="stat-value">@_users.Count</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success"><span class="material-icons">verified</span></div>
+        <div class="stat-info">
+            <h4>Activos</h4>
+            <div class="stat-value">@_activeCount</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger"><span class="material-icons">block</span></div>
+        <div class="stat-info">
+            <h4>Inactivos</h4>
+            <div class="stat-value">@_inactiveCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-container" style="border:none">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in _users)
+                {
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar" style="background:@user.AvatarColor">@user.AvatarInitials</div>
+                                <div>
+                                    <div style="font-weight:600">@user.Name</div>
+                                    <div style="font-size:0.8rem;color:var(--text-secondary)">@user.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge @GetRoleBadgeClass(user.Role)">
+                                @(user.Role == "admin" ? "Administrador" : "Vendedor")
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge @GetStatusBadgeClass(user.IsActive)">
+                                @(user.IsActive ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="btn btn-sm btn-ghost" @onclick="() => OpenEditUser(user)" data-tooltip="Editar">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn btn-sm btn-ghost" style="color:var(--danger)" @onclick="() => ToggleUserStatus(user)" data-tooltip="@GetToggleTooltip(user.IsActive)">
+                                    <span class="material-icons">@(user.IsActive ? "block" : "check_circle")</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<BlazorModal Title="@_modalTitle" Visible="_showModal" OnClose="CloseModal">
+    <Body>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Nombre completo</label>
+                <input class="form-input" placeholder="Nombre del usuario" @bind="_formName" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input class="form-input" type="email" placeholder="correo@ejemplo.com" @bind="_formEmail" />
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Rol</label>
+                <select class="form-select" @bind="_formRole">
+                    <option value="admin">Administrador</option>
+                    <option value="vendedor">Vendedor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Contraseña</label>
+                <input class="form-input" type="password" placeholder="******" @bind="_formPassword" />
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-ghost" @onclick="CloseModal">Cancelar</button>
+        <button class="btn btn-primary" @onclick="SaveUser">Guardar</button>
+    </Footer>
+</BlazorModal>
+
+@code {
+    private List<AppUser> _users = new();
+    private int _activeCount;
+    private int _inactiveCount;
+    private bool _showModal;
+    private AppUser? _editingUser;
+    private string _formName = "";
+    private string _formEmail = "";
+    private string _formRole = "vendedor";
+    private string _formPassword = "";
+
+    private string _modalTitle => _editingUser is null ? "Nuevo Usuario" : "Editar Usuario";
+
+    protected override void OnInitialized()
+    {
+        RefreshUsers();
+    }
+
+    private void RefreshUsers()
+    {
+        _users = DataService.Users.ToList();
+        _activeCount = _users.Count(u => u.IsActive);
+        _inactiveCount = _users.Count(u => !u.IsActive);
+    }
+
+    private void OpenNewUser()
+    {
+        _editingUser = null;
+        _formName = "";
+        _formEmail = "";
+        _formRole = "vendedor";
+        _formPassword = "";
+        _showModal = true;
+    }
+
+    private void OpenEditUser(AppUser user)
+    {
+        _editingUser = user;
+        _formName = user.Name;
+        _formEmail = user.Email;
+        _formRole = user.Role;
+        _formPassword = "";
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private void SaveUser()
+    {
+        if (_editingUser is null)
+        {
+            DataService.Users.Add(new AppUser
+            {
+                Id = DataService.Users.Max(u => u.Id) + 1,
+                Name = _formName,
+                Email = _formEmail,
+                Role = _formRole,
+                IsActive = true,
+                AvatarInitials = string.Concat(_formName.Split(' ').Select(n => n.Length > 0 ? n[0].ToString() : "")),
+                AvatarColor = "#0D7377"
+            });
+            ToastService.Show("Usuario creado correctamente", "success");
+        }
+        else
+        {
+            _editingUser.Name = _formName;
+            _editingUser.Email = _formEmail;
+            _editingUser.Role = _formRole;
+            ToastService.Show("Usuario actualizado correctamente", "success");
+        }
+        RefreshUsers();
+        _showModal = false;
+    }
+
+    private void ToggleUserStatus(AppUser user)
+    {
+        user.IsActive = !user.IsActive;
+        RefreshUsers();
+        ToastService.Show($"Usuario {(user.IsActive ? "activado" : "desactivado")} correctamente", "success");
+    }
+
+    private string GetRoleBadgeClass(string role) => role == "admin" ? "badge-primary" : "badge-warning";
+
+    private string GetStatusBadgeClass(bool isActive) => isActive ? "badge-success" : "badge-danger";
+
+    private string GetToggleTooltip(bool isActive) => isActive ? "Desactivar" : "Activar";
+}

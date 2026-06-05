@@ -1,0 +1,44 @@
+<aside class="sidebar @(IsOpen ? "open" : "")">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><span class="material-icons">inventory_2</span></div>
+        InventorySystem
+    </div>
+    <nav class="sidebar-nav">
+        <div class="sidebar-section">Principal</div>
+        <NavLink href="/" class="sidebar-link" Match="NavLinkMatch.All">
+            <span class="material-icons">dashboard</span> Dashboard
+        </NavLink>
+        <NavLink href="/sales" class="sidebar-link">
+            <span class="material-icons">point_of_sale</span> Punto de Venta
+        </NavLink>
+        <NavLink href="/sales-history" class="sidebar-link">
+            <span class="material-icons">receipt_long</span> Historial de Ventas
+        </NavLink>
+
+        <div class="sidebar-section">Inventario</div>
+        <NavLink href="/products" class="sidebar-link">
+            <span class="material-icons">inventory</span> Productos
+        </NavLink>
+        <NavLink href="/categories" class="sidebar-link">
+            <span class="material-icons">category</span> Categorías
+        </NavLink>
+
+        <div class="sidebar-section">Administración</div>
+        <NavLink href="/users" class="sidebar-link">
+            <span class="material-icons">group</span> Usuarios
+        </NavLink>
+        <NavLink href="/profile" class="sidebar-link">
+            <span class="material-icons">person</span> Mi Perfil
+        </NavLink>
+    </nav>
+    <div class="sidebar-footer">
+        <NavLink href="/login" class="sidebar-link" style="color:var(--danger)">
+            <span class="material-icons">logout</span> Cerrar Sesión
+        </NavLink>
+    </div>
+</aside>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventCallback OnToggle { get; set; }
+}

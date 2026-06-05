@@ -1,0 +1,45 @@
+<div class="product-card" @onclick="OnClick">
+    <div class="product-card-image" style="background:@GetGradient(Product.Id)">
+        <span class="material-icons">@Product.Image</span>
+        @if (Product.Stock == 0)
+        {
+            <span class="badge badge-danger">Sin stock</span>
+        }
+        else if (Product.Stock <= Product.MinStock)
+        {
+            <span class="badge badge-warning">Stock bajo</span>
+        }
+        else
+        {
+            <span class="badge badge-success">Disponible</span>
+        }
+    </div>
+    <div class="product-card-body">
+        <h4>@Product.Name</h4>
+        <div class="product-category">@Product.Category</div>
+        <div class="product-price">@Product.Price.ToString("C2")</div>
+        <div class="product-stock">Stock: @Product.Stock uds.</div>
+    </div>
+    <div class="product-card-footer">
+        <button class="btn btn-sm btn-primary" @onclick:stop propagation="true" @onclick="OnSell">
+            <span class="material-icons">add_shopping_cart</span> Vender
+        </button>
+        <button class="btn btn-sm btn-ghost" @onclick:stop propagation="true" @onclick="OnEdit" data-tooltip="Editar">
+            <span class="material-icons">edit</span>
+        </button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Models.Product Product { get; set; } = new();
+    [Parameter] public EventCallback OnSell { get; set; }
+    [Parameter] public EventCallback OnEdit { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    private string GetGradient(int id)
+    {
+        var palettes = new[] { ("#0D7377", "#D4A843"), ("#059669", "#0D7377"), ("#D97706", "#DC2626"), ("#0D7377", "#059669"), ("#D4A843", "#D97706"), ("#6366F1", "#0D7377") };
+        var (c1, c2) = palettes[id % palettes.Length];
+        return $"linear-gradient(135deg,{c1},{c2})";
+    }
+}

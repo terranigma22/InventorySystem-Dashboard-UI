@@ -1,0 +1,199 @@
+@page "/sales"
+@inject MockDataService DataService
+@inject ToastService ToastService
+
+<PageTitle>Punto de Venta — InventorySystem</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Punto de Venta</h1>
+        <p>Registra ventas de forma rápida</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" @onclick="ClearCart">
+        <span class="material-icons">delete_sweep</span> Vaciar carrito
+    </button>
+</div>
+
+<div class="pos-layout">
+    <div class="pos-products">
+        <div class="pos-search">
+            <div class="search-bar" style="max-width:100%">
+                <span class="material-icons">search</span>
+                <input type="text" placeholder="Buscar productos por nombre o categoría..." @bind="_searchQuery" @bind:after="ApplySearch" />
+            </div>
+        </div>
+        <div class="product-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
+            @foreach (var product in _filteredProducts)
+            {
+                <div class="product-card" style="max-width:none" @onclick="() => AddToCart(product)">
+                    <div class="product-card-image" style="height:120px;background:@GetProductGradient(product.Id)">
+                        <span class="material-icons" style="font-size:2rem">@product.Image</span>
+                    </div>
+                    <div class="product-card-body" style="padding:10px 14px">
+                        <h4 style="font-size:0.85rem">@product.Name</h4>
+                        <div class="product-price" style="font-size:1rem">@product.Price.ToString("C2")</div>
+                        <div class="product-stock" style="font-size:0.75rem">Stock: @product.Stock uds.</div>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (!_filteredProducts.Any())
+        {
+            <div class="empty-state" style="padding:30px 10px">
+                <span class="material-icons" style="font-size:2.5rem;color:var(--text-muted);display:block;margin-bottom:8px">search</span>
+                <h3>Sin resultados</h3>
+                <p>No se encontraron productos</p>
+            </div>
+        }
+    </div>
+
+    <div class="pos-cart">
+        <div class="pos-cart-header">
+            <span><span class="material-icons" style="font-size:1.2rem;vertical-align:middle;margin-right:6px">shopping_cart</span> Carrito</span>
+            <span class="badge badge-primary">@_cartItems.Sum(i => i.Quantity)</span>
+        </div>
+        <div class="pos-cart-items">
+            @if (_cartItems.Any())
+            {
+                @foreach (var item in _cartItems)
+                {
+                    <div class="pos-cart-item">
+                        <span class="material-icons">@item.Product.Image</span>
+                        <div class="pos-cart-item-info">
+                            <h5>@item.Product.Name</h5>
+                            <div class="item-price">@item.Product.Price.ToString("C2") c/u</div>
+                        </div>
+                        <div class="pos-cart-item-qty">
+                            <button @onclick="() => DecreaseQuantity(item)">-</button>
+                            <span>@item.Quantity</span>
+                            <button @onclick="() => IncreaseQuantity(item)">+</button>
+                        </div>
+                        <div class="item-total">@((item.Product.Price * item.Quantity).ToString("C2"))</div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state" style="padding:30px 10px">
+                    <span class="material-icons" style="font-size:2.5rem;color:var(--text-muted);display:block;margin-bottom:8px">shopping_cart</span>
+                    <h3>Carrito vacío</h3>
+                    <p>Agrega productos desde el catálogo</p>
+                </div>
+            }
+        </div>
+        <div class="pos-cart-footer">
+            <div class="pos-cart-summary">
+                <div><span>Subtotal</span><span>@_subtotal.ToString("C2")</span></div>
+                <div><span>IVA (16%)</span><span>@_tax.ToString("C2")</span></div>
+                <div class="cart-total"><span>Total</span><span>@_total.ToString("C2")</span></div>
+            </div>
+            <div class="pos-cart-actions">
+                <button class="btn btn-success btn-lg btn-block" disabled="@(!_cartItems.Any())" @onclick="Checkout">
+                    <span class="material-icons">payment</span> Cobrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Product> _filteredProducts = new();
+    private List<CartItem> _cartItems = new();
+    private string _searchQuery = "";
+    private decimal _subtotal;
+    private decimal _tax;
+    private decimal _total;
+
+    private string GetProductGradient(int id) => id % 2 == 0
+        ? "linear-gradient(135deg,#0D7377,#D4A843)"
+        : "linear-gradient(135deg,#059669,#0D7377)";
+
+    protected override void OnInitialized()
+    {
+        _filteredProducts = DataService.Products.ToList();
+    }
+
+    private void ApplySearch()
+    {
+        if (string.IsNullOrWhiteSpace(_searchQuery))
+        {
+            _filteredProducts = DataService.Products.ToList();
+        }
+        else
+        {
+            var q = _searchQuery.ToLower();
+            _filteredProducts = DataService.Products.Where(p =>
+                p.Name.ToLower().Contains(q) || p.Category.ToLower().Contains(q)).ToList();
+        }
+    }
+
+    private void AddToCart(Product product)
+    {
+        if (product.Stock <= 0)
+        {
+            ToastService.Show($"\"{product.Name}\" no tiene stock disponible", "warning");
+            return;
+        }
+        var existing = _cartItems.FirstOrDefault(i => i.Product.Id == product.Id);
+        if (existing is not null)
+        {
+            existing.Quantity++;
+        }
+        else
+        {
+            _cartItems.Add(new CartItem { Product = product, Quantity = 1 });
+        }
+        Recalculate();
+        ToastService.Show($"\"{product.Name}\" agregado al carrito", "success");
+    }
+
+    private void IncreaseQuantity(CartItem item)
+    {
+        if (item.Quantity < item.Product.Stock)
+        {
+            item.Quantity++;
+            Recalculate();
+        }
+        else
+        {
+            ToastService.Show($"Stock máximo alcanzado para \"{item.Product.Name}\"", "warning");
+        }
+    }
+
+    private void DecreaseQuantity(CartItem item)
+    {
+        item.Quantity--;
+        if (item.Quantity <= 0)
+        {
+            _cartItems.Remove(item);
+        }
+        Recalculate();
+    }
+
+    private void ClearCart()
+    {
+        _cartItems.Clear();
+        Recalculate();
+        ToastService.Show("Carrito vaciado", "info");
+    }
+
+    private void Recalculate()
+    {
+        _subtotal = _cartItems.Sum(i => i.Product.Price * i.Quantity);
+        _tax = _subtotal * 0.16m;
+        _total = _subtotal + _tax;
+    }
+
+    private void Checkout()
+    {
+        if (!_cartItems.Any()) return;
+        ToastService.Show($"Venta completada por {_total.ToString("C2")}", "success");
+        ClearCart();
+    }
+
+    private class CartItem
+    {
+        public Product Product { get; set; } = new();
+        public int Quantity { get; set; } = 1;
+    }
+}

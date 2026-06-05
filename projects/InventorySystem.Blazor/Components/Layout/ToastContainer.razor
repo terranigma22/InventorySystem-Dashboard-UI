@@ -1,0 +1,52 @@
+<div class="toast-container" id="toastContainer">
+    @foreach (var toast in _toasts)
+    {
+        <div class="toast toast-@toast.Type @(toast.Removing ? "removing" : "")">
+            <span class="material-icons">@GetIcon(toast.Type)</span>
+            <span class="toast-message">@toast.Message</span>
+        </div>
+    }
+</div>
+
+@code {
+    [Inject] private ToastService ToastService { get; set; } = default!;
+
+    private List<ToastItem> _toasts = new();
+    private readonly object _lock = new();
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += (message, type) => InvokeAsync(() => AddToast(message, type));
+    }
+
+    private void AddToast(string message, string type)
+    {
+        var toast = new ToastItem { Message = message, Type = type };
+        lock (_lock) { _toasts.Add(toast); }
+        StateHasChanged();
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(3000);
+            toast.Removing = true;
+            await InvokeAsync(StateHasChanged);
+            await Task.Delay(250);
+            lock (_lock) { _toasts.Remove(toast); }
+            await InvokeAsync(StateHasChanged);
+        });
+    }
+
+    private string GetIcon(string type) => type switch
+    {
+        "success" => "check_circle",
+        "error" => "error",
+        "warning" => "warning",
+        _ => "info"
+    };
+
+    private class ToastItem
+    {
+        public string Message { get; set; } = "";
+        public string Type { get; set; } = "info";
+        public bool Removing { get; set; }
+    }
+}
